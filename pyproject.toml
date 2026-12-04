@@ -1,0 +1,26 @@
+[project]
+name = "mcp-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "arxiv>=4.0.2",
+    "mcp>=2.3.0",
+    "openai>=3.49.0",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+markers = [
+    "gemini: tests that call the Gemini OpenAI-compatible API",
+]
+
+[tool.uv]
+package = false
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

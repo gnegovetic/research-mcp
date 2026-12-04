@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "arxiv-local": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        ".",
+        "python",
+        "src/mcp_server.py"
+      ],
+      "tools": ["*"]
+    }
+  }
+}
