@@ -3,7 +3,7 @@ from mcp.server.mcpserver import MCPServer
 from pathlib import Path
 from urllib.request import urlretrieve
 
-mcp_server = MCPServer()
+mcp_server = MCPServer("research_arxiv", description="Research arXiv papers related to a topic")
 
 @mcp_server.tool(name="search_arxiv", description="Search arXiv for papers related to a topic")
 def search_arxiv(topic: str, max_results: int) -> list[str]:
@@ -52,6 +52,11 @@ def research_arxiv_topic(topic: str, max_results: int = 5) -> str:
     )
 
 if __name__ == "__main__":
-    mcp_server.run(transports=['stdio'])
+    local = False  # Set to True to run the server locally with stdio transport
+    if local:
+        mcp_server.run(transports=['stdio'])
+    else:
+        print("Starting MCP server on http://127.0.0.1:8001/mcp")
+        mcp_server.run(transport="streamable-http", host="127.0.0.1", port=8001)
 
-# Test with: `npx -y @modelcontextprotocol/inspector  uv run .\src\mcp_server.py`
+# Test local with: `npx -y @modelcontextprotocol/inspector  uv run .\src\mcp_server.py`
